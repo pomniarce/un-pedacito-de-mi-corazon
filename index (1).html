@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<title>Un pedacito de mi corazón</title>
+<style>
+:root{--pink:#f7c6d8;--rose:#c94f78;--red:#c83d55;--cream:#fff9fb;--ink:#75465a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at top,#fff 0,#fff0f5 52%,#fbe0e9 100%);overflow-x:hidden}
+main{width:min(92%,560px);margin:auto;padding:28px 0 54px;position:relative;z-index:1}
+.panel{background:#ffffffd9;border:1px solid #f2c4d4;border-radius:26px;padding:24px 20px;box-shadow:0 12px 35px #bd66851c;text-align:center}
+h1{font-size:clamp(2rem,8vw,3rem);line-height:1.1;color:var(--rose);margin:10px 0}
+h2{font-size:1.45rem;color:var(--rose);margin:8px 0 16px}
+p{line-height:1.75;font-size:1.04rem}
+.sub{font-style:italic;color:#a56a80}
+.heart{color:var(--red);font-size:2rem}
+input{width:100%;padding:14px;border:1px solid #e6a9bf;border-radius:14px;font-size:1.1rem;text-align:center;color:var(--ink);background:#fff}
+button{border:0;border-radius:999px;padding:13px 20px;background:var(--rose);color:white;font-size:1rem;font-weight:bold;cursor:pointer;box-shadow:0 5px 15px #c94f7830;margin:7px}
+button.secondary{background:#fff;color:var(--rose);border:1px solid #e9b2c5}
+.hidden{display:none!important}
+.seal{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#c83d55;color:#fff;font-size:25px;box-shadow:0 3px 0 #9e2d45;margin:8px}
+.envelopes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.env{background:#fff8fb;border:1px solid #edbfd0;border-radius:18px;padding:17px 9px;color:var(--rose);font-weight:bold;min-height:112px}
+.env span{display:block;font-size:2rem;margin-bottom:6px}
+.letter{text-align:left;background:#fffafc;border:1px solid #f0c9d7;border-radius:18px;padding:20px;margin-top:16px;white-space:pre-line}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.note{font-size:.88rem;color:#9b6b7d}
+.float{position:fixed;top:-30px;left:var(--x);font-size:20px;opacity:.55;animation:fall var(--t) linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+@media(max-width:380px){main{width:94%}.panel{padding:20px 14px}.envelopes{gap:8px}}
+</style>
+</head>
+<body>
+<div class="float" style="--x:8%;--t:13s">♡</div><div class="float" style="--x:28%;--t:17s">✿</div><div class="float" style="--x:68%;--t:15s">♡</div><div class="float" style="--x:88%;--t:19s">✧</div>
+<main>
+<section id="gate" class="panel">
+<div class="heart">✿ ♡ ✿</div>
+<div class="seal">♥</div>
+<h1>Un pedacito<br>de mi corazón</h1>
+<p class="sub">Para mi niño, mi bebeshito. ❤️</p>
+<p><b>Una pequeña pista...</b><br>Es el día en que comenzó nuestra historia, mi niño.</p>
+<p>Introduce nuestra fecha especial:</p>
+<input id="password" inputmode="numeric" maxlength="8" placeholder="DD/MM/AA" aria-label="Fecha especial">
+<button onclick="unlock()">Abrir mi carta ♥</button>
+<p id="error" class="note" role="status"></p>
+</section>
+
+<section id="welcome" class="panel hidden">
+<div class="heart">♡ ✧ ♡</div><div class="seal">♥</div>
+<h1>¡Lo lograste, mi niño!</h1>
+<p>Ahora descubre lo que preparé para ti.</p>
+<p>Tengo siete sobres llenitos de amor, recuerdos y palabras que escribí especialmente para ti.</p>
+<p class="sub">Con amor, tu niña. 💗</p>
+<button onclick="startGift()">Abrir mi regalo 💌</button>
+<div class="controls"><button class="secondary" onclick="toggleMusic()" id="musicBtn">♫ Pausar música</button></div>
+<p class="note">La música comienza cuando presionas «Abrir mi regalo».</p>
+</section>
+
+<section id="gift" class="panel hidden">
+<h1>Un pedacito de mi corazón</h1>
+<p class="sub">Siete razones, un solo amor. 💗</p>
+<p>Elige un sobre para descubrir tu cartita, mi niño.</p>
+<div class="envelopes" id="envelopes"></div>
+<div class="controls"><button class="secondary" onclick="toggleMusic()" id="musicBtn2">♫ Pausar música</button></div>
+<div id="letterArea" class="letter hidden"></div>
+<button id="backBtn" class="secondary hidden" onclick="closeLetter()">Volver a los sobres</button>
+</section>
+
+<section id="ending" class="panel hidden">
+<div class="heart">♡ ♡ ♡</div>
+<h1>¡Abriste los siete sobres!</h1>
+<p class="sub">Si volvieras a aparecer en mi historia, volvería a abrirte la puerta de mi corazón. ❤️</p>
+<p>Gracias por estos siete meses, mi niño. Esto es solamente un pedacito de todo lo que siento por ti.</p>
+<p>Espero que te haya gustado este pequeño regalo, porque cada palabra fue escrita pensando en ti.</p>
+<h2>Te quiero muchísimo, mi bebeshito.</h2>
+<p>Con amor, tu niña. 💗</p>
+</section>
+</main>
+<script>
+const letters = [
+["Ábreme cuando quieras saber por qué te elegí.",`Mi niño, mi bebeshito:\n\n¿Sabes qué es lo más bonito de haberte encontrado? Que sin imaginarlo, detrás de una pantalla conocí a alguien que terminaría siendo tan importante para mí.\n\nTe elegí por tu forma de ser, por cómo me tratas, por tu personalidad y por todas esas pequeñas cosas que te hacen ser tú.\n\nNo te elegí porque seas perfecto, sino porque eres esa persona que llegó a mi vida y comenzó a formar parte de mis días de una manera muy especial.\n\nY si pudiera regresar al día en que comenzó nuestra historia, volvería a elegirte.\n\nCon muchísimo cariño, tu niña. ❤️\n\n🎟️ Vale por un mensaje de amor sorpresa, válido cuando menos te lo esperes.`],
+["Ábreme cuando necesites recordar lo importante que eres.",`Mi niño, mi bebeshito hermoso:\n\nQuiero que nunca dudes de lo importante que eres para mí. A veces quizá tengas días en los que todo parezca complicado, en los que estés cansado, preocupado o simplemente no tengas ganas de hacer nada.\n\nPero quiero recordarte que no tienes que poder con todo siempre. También puedes descansar, sentirte triste y darte tiempo para ti.\n\nQuiero que sepas que estoy orgullosa de ti, de lo que eres y de todo lo que te esfuerzas por conseguir.\n\nNunca pienses que tus días difíciles te hacen menos especial. Para mí sigues siendo esa personita maravillosa que quiero muchísimo.\n\nY aunque no siempre pueda estar físicamente a tu lado, deseo que mis palabras puedan acompañarte un poquito.\n\nTe quiero mucho, mi niño. Nunca lo olvides. ❤️\n\nCon amor, tu niña. 💗\n\n🎟️ Vale por una dosis ilimitada de palabras bonitas cuando necesites ánimo.`],
+["Ábreme cuando quieras recordar nuestra historia.",`Mi niño, mi bebeshito:\n\n¿Recuerdas cómo comenzó nuestra historia? Nos conocimos por internet, sin imaginar que aquella coincidencia terminaría convirtiéndose en algo tan bonito.\n\nEl 19 de mayo de 2026 es una fecha que siempre tendrá un lugar especial en mi corazón, porque fue el día en que nos hicimos novios y comenzamos oficialmente esta aventura juntos.\n\nTambién guardo con muchísimo cariño el recuerdo de cuando nos comprometimos. Fue otro momento que hizo nuestra historia todavía más especial.\n\nA veces pienso en lo curioso que es que dos personas puedan conocerse detrás de una pantalla y llegar a significar tanto la una para la otra.\n\nSi pudiera volver a vivir esos momentos, los guardaría nuevamente en mi corazón.\n\nGracias por formar parte de mi historia, mi niño. Y gracias por permitirme formar parte de la tuya.\n\nCon todo mi cariño, tu niña. ❤️\n\n🎟️ Vale por una cita virtual para recordar cómo comenzó nuestra historia.`],
+["Ábreme cuando quieras saber todo lo que amo de ti.",`Mi niño, mi bebeshito:\n\nHay tantas cosas que amo de ti que sería imposible escribirlas todas en una sola carta. Pero hoy quiero recordarte algunas de ellas.\n\n1. Amo tu forma de ser, porque tienes una manera muy tuya de hacerte especial.\n2. Amo cómo me tratas y cómo haces que me sienta querida.\n3. Amo tu personalidad, porque es una de las cosas que te hacen único.\n4. Amo tu actitud y esa esencia tan bonita que tienes.\n5. Amo los pequeños detalles que quizá tú no notas, pero que para mí significan muchísimo.\n6. Amo poder compartir mis días contigo, incluso cuando estamos lejos.\n7. Amo que seas tú, simplemente tú, porque no necesito que seas alguien diferente.\n\nY si me preguntaran qué es lo que más amo de ti, probablemente no sabría elegir una sola cosa. Porque no me enamoré de un solo detalle, sino de todo eso que te convierte en mi niño.\n\nP.D. Si después de leer esto todavía tienes dudas de cuánto te quiero, tendrás que dejar que te lo recuerde muchísimas veces. 🤭❤️\n\nCon amor, tu niña. 💗\n\n🎟️ Vale por una lista de mensajes bonitos hechos especialmente para ti, mi niño.`],
+["Ábreme cuando necesites una sonrisa.",`Mi niño, mi bebeshito:\n\nSi estás leyendo esta cartita, quiero pedirte algo: regálame una sonrisa, aunque sea pequeñita. ❤️\n\nQuiero que recuerdes que no todos los días tienen que ser perfectos y que está bien tener momentos en los que no todo salga como esperabas.\n\nOjalá pudiera estar cerquita de ti para hacerte reír, molestarte un poquito, darte un abrazo y recordarte lo mucho que te quiero.\n\nMientras llega ese día en el que podamos compartir más momentos juntos, quiero que estas palabras te recuerden que tienes a una niña que piensa en ti, que te quiere muchísimo y que disfruta tenerte en su vida.\n\nNunca olvides que eres una personita muy especial para mí. Y si hoy no encuentras un motivo para sonreír, recuerda que uno de mis motivos favoritos para hacerlo eres tú. 🥹💗\n\nP.D. ¡Prohibido terminar esta carta sin una sonrisita! Es una orden de tu niña. 🤭\n\nCon amor, tu niña. ❤️\n\n🎟️ Vale por una conversación llena de ocurrencias, risas y tonterías para compartir juntos.`],
+["Ábreme cuando quieras imaginar nuestro futuro.",`Mi niño, mi bebeshito:\n\nA veces me pongo a imaginar cómo será nuestro futuro y todas las cosas bonitas que todavía nos faltan por vivir.\n\nMe imagino ese día en el que por fin podamos estar juntitos, abrazarnos sin tener que despedirnos a través de una pantalla y disfrutar de esos pequeños momentos que tanto hemos esperado.\n\nSueño con cumplir muchas metas a tu lado, apoyarnos en nuestros proyectos, celebrar nuestros logros y seguir creando recuerdos que algún día podamos recordar con una sonrisa.\n\nSé que no todo será perfecto y que tendremos días difíciles, pero espero que siempre podamos hablar, comprendernos y encontrar la manera de seguir construyendo nuestra historia.\n\nNo sé exactamente qué nos espera, pero sí sé que me hace ilusión imaginar muchos momentos bonitos contigo.\n\nQuiero que sigamos creciendo, aprendiendo y descubriendo nuevas cosas juntos. Que nunca nos falten motivos para sonreír ni sueños por cumplir.\n\nY, sobre todo, espero que ese abrazo que tanto nos debemos llegue algún día y sea todavía más bonito de lo que imaginamos.\n\nTe quiero muchísimo, mi niño. Y todavía nos quedan muchas páginas por escribir. ❤️\n\nCon amor, tu niña. 💗\n\n🎟️ Vale por un abrazo pendiente, de esos que algún día podremos darnos sin contar los segundos.`],
+["Ábreme cuando quieras leer cuánto te ama tu niña.",`Mi niño, mi bebeshito hermoso:\n\nSi llegaste a este último sobre, quiero que sepas que cada una de estas cartitas fue escrita pensando en ti y en lo especial que eres para mí.\n\nHoy quiero darte las gracias por estos siete meses, por haber llegado a mi vida y por permitirme compartir contigo tantos momentos que guardaré con muchísimo cariño.\n\nDesde que nos conocimos por internet, jamás imaginé que encontraría a alguien que llegaría a significar tanto para mí. Y ahora, después de todo lo que hemos vivido, puedo decir que nuestra historia tiene un lugar muy bonito en mi corazón.\n\nQuiero que sepas que te quiero por ser tú, por tu forma de ser, por cómo me tratas y por cada pequeño detalle que te hace tan especial.\n\nNo sé qué nos espera mañana, dentro de unos meses o dentro de muchos años, pero deseo que podamos seguir escribiendo nuestra historia, aprendiendo juntos y cumpliendo poquito a poquito nuestros sueños.\n\nOjalá nunca olvides que eres una persona muy importante para mí y que, entre todas las casualidades de la vida, conocerte ha sido una de mis favoritas.\n\nEstos siete sobres tienen palabras, recuerdos y sentimientos, pero si pudiera guardar una sola cosa dentro de esta cajita, sería todo el cariño que siento por ti.\n\nFelices siete meses, mi niño. Te quiero muchísimo. ❤️\n\nCon todo mi amor,\nTu niña. 💗\n\n🎟️ Vale por mil besitos para mi bebeshito, que quedan pendientes hasta que podamos estar juntitos. 💋`]
+];
+let opened = new Set(), audioCtx=null, musicTimer=null, musicOn=false, noteIndex=0;
+const notes=[261.63,329.63,392,493.88,392,329.63,293.66,349.23,440,523.25,440,349.23];
+function playNote(freq){
+ if(!audioCtx)return;
+ const now=audioCtx.currentTime, osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+ osc.type='triangle'; osc.frequency.value=freq;
+ gain.gain.setValueAtTime(0.0001,now); gain.gain.exponentialRampToValueAtTime(.045,now+.04); gain.gain.exponentialRampToValueAtTime(.0001,now+1.35);
+ osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+1.4);
+}
+function startMusic(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();if(musicTimer)clearInterval(musicTimer);musicOn=true;playNote(notes[noteIndex++%notes.length]);musicTimer=setInterval(()=>{if(musicOn)playNote(notes[noteIndex++%notes.length]);},650);updateMusicButtons()}
+function toggleMusic(){if(!audioCtx){startMusic();return}musicOn=!musicOn;if(musicOn){audioCtx.resume();playNote(notes[noteIndex++%notes.length]);musicTimer=setInterval(()=>{if(musicOn)playNote(notes[noteIndex++%notes.length]);},650)}else{clearInterval(musicTimer);audioCtx.suspend()}updateMusicButtons()}
+function updateMusicButtons(){['musicBtn','musicBtn2'].forEach(id=>{let b=document.getElementById(id);if(b)b.textContent=musicOn?'♫ Pausar música':'♫ Reanudar música'})}
+function unlock(){let v=document.getElementById('password').value.trim();if(v==='19/05/26'||v==='190526'){show('welcome');document.getElementById('error').textContent=''}else{document.getElementById('error').textContent='Esa no es nuestra fecha especial. ¡Inténtalo otra vez! 💗'}}
+function show(id){['gate','welcome','gift','ending'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function startGift(){startMusic();show('gift');renderEnvelopes()}
+function renderEnvelopes(){let root=document.getElementById('envelopes');root.innerHTML='';letters.forEach((l,i)=>{let b=document.createElement('button');b.className='env';b.innerHTML='<span>💌</span>Sobre '+(i+1);b.onclick=()=>openLetter(i);root.appendChild(b)})}
+function openLetter(i){let area=document.getElementById('letterArea');area.textContent=letters[i][0]+'\n\n'+letters[i][1];area.classList.remove('hidden');document.getElementById('backBtn').classList.remove('hidden');opened.add(i);if(opened.size===7){let p=document.createElement('p');p.className='note';p.textContent='¡Ya descubriste los siete sobres! Cuando quieras, abre el final especial.';area.appendChild(p);let b=document.createElement('button');b.textContent='Descubrir el final ❤️';b.onclick=()=>show('ending');area.appendChild(b)}}
+function closeLetter(){document.getElementById('letterArea').classList.add('hidden');document.getElementById('backBtn').classList.add('hidden')}
+</script>
+</body></html>
